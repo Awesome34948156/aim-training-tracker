@@ -53,9 +53,9 @@ function recapHTML() {
 }
 
 // ---- Today's recommendation ----
-// Recommends 2 Intermediate S5 scenarios per category that were NOT played
+// Recommends 2 Intermediate S5.5 scenarios per category that were NOT played
 // yesterday. Prefers never-played / stale scenarios and spreads picks across
-// different subcategories. Novice scenarios are intentionally excluded.
+// different subcategories. Novice/Advanced scenarios are intentionally excluded.
 const INTERMEDIATE_CATEGORIES = ["Clicking", "Tracking", "Switching"];
 const DAY_MS = 86400000;
 
