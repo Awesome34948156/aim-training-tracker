@@ -35,9 +35,10 @@ function openBrowser(url) {
   try { exec(command, { windowsHide: true }, () => {}); } catch { /* ignore */ }
 }
 
-// Auto-quit when no browser tab is open (packaged exe only). The page sends a
-// /api/heartbeat while open, and a "closed" beacon on pagehide; when no pages
-// remain (or none ever connected) the process kills itself.
+// Auto-quit when no browser tab is open (packaged exe, or --auto-quit for the
+// hidden one-click launcher). The page sends a /api/heartbeat while open, and a
+// "closed" beacon on pagehide; when no pages remain (or none ever connected)
+// the process kills itself.
 const startTime = Date.now();
 const clients = new Map();         // heartbeat id -> last seen (ms)
 let everConnected = false;
@@ -205,8 +206,8 @@ http.createServer(async (request, response) => {
   if (process.pkg) openBrowser(`http://localhost:${PORT}`);
 });
 
-// Packaged exe only: kill the process once no browser tab is open.
-if (process.pkg) {
+// Kill the process once no browser tab is open.
+if (process.pkg || process.argv.includes("--auto-quit")) {
   setInterval(() => {
     const now = Date.now();
     for (const [id, seen] of clients) if (now - seen > HEARTBEAT_TIMEOUT_MS) clients.delete(id);
