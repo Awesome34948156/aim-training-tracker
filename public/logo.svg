@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Kovaak's Aim Tracker</title>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#101315"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#2b363b" stroke-width="1.5"/>
+  <g fill="none" stroke="#c6f85d" stroke-linecap="round">
+    <circle cx="32" cy="32" r="21" stroke-width="1.5" opacity=".22"/>
+    <path d="M32 4v4M32 56v4M4 32h4M56 32h4" stroke-width="1.5" opacity=".4"/>
+    <path d="M24 18v28M25 32 41 18M25 32 41 46" stroke-width="6"/>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
   "description": "Local Kovaak's aim training dashboard",
   "main": "server.js",
   "scripts": {
-    "build": "pkg server.js -c package.json --targets node24-win-x64 --output dist/AimTracker.exe && node scripts/postbuild.js",
+    "build": "node scripts/make-icon.js && pkg server.js -c package.json --targets node24-win-x64 --output dist/AimTracker.exe && node scripts/postbuild.js",
     "start": "node server.js"
   },
   "pkg": {
@@ -16,6 +16,8 @@
     ]
   },
   "devDependencies": {
-    "@yao-pkg/pkg": "^6.22.0"
+    "@yao-pkg/pkg": "^6.22.0",
+    "resedit": "^3.1.1",
+    "sharp": "^0.35.6"
   }
 }

@@ -196,7 +196,15 @@ http.createServer(async (request, response) => {
   if (relativePath.startsWith(".." + path.sep) || path.isAbsolute(relativePath)) return send(response, 403, "Forbidden", "text/plain");
   try {
     const content = await fs.readFile(filePath);
-    const type = file.endsWith(".js") ? "text/javascript; charset=utf-8" : file.endsWith(".css") ? "text/css; charset=utf-8" : "text/html; charset=utf-8";
+    const types = {
+      ".js": "text/javascript; charset=utf-8",
+      ".css": "text/css; charset=utf-8",
+      ".svg": "image/svg+xml",
+      ".png": "image/png",
+      ".ico": "image/x-icon",
+      ".html": "text/html; charset=utf-8",
+    };
+    const type = types[path.extname(file).toLowerCase()] || "text/html; charset=utf-8";
     return send(response, 200, content, type);
   } catch {
     return send(response, 404, "Not found", "text/plain");

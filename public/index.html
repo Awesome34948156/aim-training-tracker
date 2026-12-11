@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kovaak's Aim Tracker</title><link rel="stylesheet" href="style.css">
+  <title>Kovaak's Aim Tracker</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <header><div><p class="eyebrow">KOVAAK'S LOCAL STATS</p><h1>Aim tracker</h1><p id="source">Loading your records…</p></div><div class="header-actions"><small class="version" style="color:var(--muted);font:12px 'DM Mono',monospace;white-space:nowrap">v1.0.0</small><button id="set-folder" class="ghost" type="button">Set folder</button><button id="refresh">Refresh records</button></div></header>
+    <header><div class="brand"><img class="logo" src="logo.svg" alt="Kovaak's Aim Tracker logo" width="64" height="64"><div><p class="eyebrow">KOVAAK'S LOCAL STATS</p><h1>Aim tracker</h1><p id="source">Loading your records…</p></div></div><div class="header-actions"><small class="version" style="color:var(--muted);font:12px 'DM Mono',monospace;white-space:nowrap">v1.0.0</small><button id="set-folder" class="ghost" type="button">Set folder</button><button id="refresh">Refresh records</button></div></header>
     <section class="panel"><div class="panel-title"><h2>Yesterday's recap</h2></div><div id="recap" class="recap"></div></section>
     <section class="panel"><div class="panel-title"><h2>Today's recommendation</h2><span>2 per category · not played yesterday · Intermediate S5.5</span></div><div id="recommend" class="rec"></div></section>
     <section class="controls"><div class="filters"><select id="scenario"><option value="">All scenarios</option></select><select id="category"><option value="">All categories</option></select><select id="subcategory"><option value="">All subcategories</option></select><div class="date-filter" role="group" aria-label="Date range"><button class="active" data-period="all">All time</button><button data-period="today">Today</button><button data-period="yesterday">Yesterday</button></div></div><span id="run-count"></span></section>
